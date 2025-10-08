@@ -15,18 +15,21 @@ services:
 
   # 🌐 (Placeholder) ASP.NET Core API
   # You’ll add this once the server’s Dockerfile is ready.
-  # server:
-  #   build: ./server
-  #   container_name: devconnect-api
-  #   ports:
-  #     - "5000:8080"
-  #   environment:
-  #     - ASPNETCORE_ENVIRONMENT=Development
-  #     - ConnectionStrings__DefaultConnection=Server=mssql,1433;Database=DevConnectDb;User Id=sa;Password=Your@StrongP4ssword;TrustServerCertificate=True;
-  #   depends_on:
-  #     - mssql
-  #   networks:
-  #     - devconnect-network
+  server:
+      build:
+          context: ./server
+          dockerfile: Dockerfile
+      container_name: devconnect-server
+      depends_on:
+        - mssql
+      environment:
+        - ASPNETCORE_ENVIRONMENT=Development
+        - ConnectionStrings__DefaultConnection=Server=mssql,1433;Database=DevConnectDb;User Id=sa;Password=Admin@@1;TrustServerCertificate=True;
+      ports:
+        - "5000:8080"
+        - "5001:8081"
+      networks:
+        - devconnect-network
 
   # 🌍 (Placeholder) Next.js client
   # You’ll add this later.
