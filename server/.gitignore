@@ -1,0 +1,48 @@
+# --- .NET build files ---
+bin/
+obj/
+out/
+app.publish/
+*.exe
+*.dll
+*.pdb
+*.dbmdl
+
+# --- User-specific files ---
+*.user
+*.userosscache
+*.suo
+*.swp
+*.psess
+*.vsp
+*.vspx
+
+# --- Logs & temporary files ---
+*.log
+*.vspscc
+*.vssscc
+*.tmp
+*.cache
+*.config
+
+# --- Secrets & environment files ---
+.env
+.env.*
+*.secret.json
+secrets.json
+appsettings.Development.json  # optional, if it has sensitive info
+
+# --- IDE folders ---
+.vscode/
+.idea/
+.vs/
+
+# --- Docker ---
+*.pid
+*.tar
+docker-compose.override.yml
+docker-compose.override.yaml
+
+# --- OS-specific files ---
+.DS_Store
+Thumbs.db
