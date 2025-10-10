@@ -1,4 +1,4 @@
 using Microsoft.EntityFrameworkCore;
 
-namespace DevConnect.Datal;
+namespace DevConnect.Data;
 
