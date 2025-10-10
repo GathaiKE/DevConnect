@@ -4,17 +4,15 @@ services:
     container_name: devconnect-mssql
     restart: unless-stopped
     environment:
-      SA_PASSWORD: "Admin@@1"
+      SA_PASSWORD: "${SA_PASSWORD}"
       ACCEPT_EULA: "Y"
     ports:
-      - "1433:1433"
+      - "${DB_PORT}:1433"
     volumes:
       - mssql_data:/var/opt/mssql
     networks:
       - devconnect-network
 
-  # 🌐 (Placeholder) ASP.NET Core API
-  # You’ll add this once the server’s Dockerfile is ready.
   server:
       build:
           context: ./server
@@ -23,25 +21,12 @@ services:
       depends_on:
         - mssql
       environment:
-        - ASPNETCORE_ENVIRONMENT=Development
-        - ConnectionStrings__DefaultConnection=Server=mssql,1433;Database=DevConnectDb;User Id=sa;Password=Admin@@1;TrustServerCertificate=True;
+        - ASPNETCORE_ENVIRONMENT=${ASPNETCORE_ENVIRONMENT}
+        - ConnectionStrings__DefaultConnection=Server=${DB_HOST},${DB_PORT};Database=${DB_NAME};User Id=${DB_USER};Password=${SA_PASSWORD};TrustServerCertificate=True;
       ports:
-        - "5000:8080"
-        - "5001:8081"
+        - "5272:5272"
       networks:
         - devconnect-network
-
-  # 🌍 (Placeholder) Next.js client
-  # You’ll add this later.
-  # client:
-  #   build: ./client
-  #   container_name: devconnect-client
-  #   ports:
-  #     - "3000:3000"
-  #   depends_on:
-  #     - server
-  #   networks:
-  #     - devconnect-network
 
 networks:
   devconnect-network:
