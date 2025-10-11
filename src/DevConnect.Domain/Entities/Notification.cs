@@ -1,11 +1,7 @@
+using DevConnect.Domain.Enums;
+
 namespace DevConnect.Domain.Entities;
 
-public enum NotificationType
-{
-    system,
-    comment,
-    deadline
-}
 public class Notification
 {
     public Guid Id { get; set; } = Guid.NewGuid();

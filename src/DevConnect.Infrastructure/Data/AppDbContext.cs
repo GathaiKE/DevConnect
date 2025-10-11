@@ -49,9 +49,14 @@ public class AppDbContext: DbContext
                 .IsRequired();
             item.HasMany(i => i.Assignees).WithMany();
             item.HasMany(i => i.Comments)
-                .WithOne(i=>i.Task)
-                .HasForeignKey(i=>i.TaskId)
+                .WithOne(i => i.Task)
+                .HasForeignKey(i => i.TaskId)
                 .OnDelete(DeleteBehavior.Cascade);
+            item.HasOne(i => i.TaskList)
+                .WithMany(i => i.Tasks)
+                .HasForeignKey(i => i.TaskListId)
+                .OnDelete(DeleteBehavior.Cascade)
+                .IsRequired();
         });
 
         modelBuilder.Entity<Notification>(not =>

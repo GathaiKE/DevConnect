@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DevConnect.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4a6901f2885ab34e1eec21ba89f3041bbff9fb3a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b1f303ce5ac73ad2d7b7bed60baee737dbd5ee5e")]
 [assembly: System.Reflection.AssemblyProductAttribute("DevConnect.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DevConnect.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

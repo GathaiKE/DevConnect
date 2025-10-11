@@ -1,16 +1,6 @@
-namespace DevConnect.Domain.Entities;
+using DevConnect.Domain.Enums;
 
-public enum ActivityType
-{
-    Created,
-    Updated,
-    Deleted,
-    Commented,
-    Assigned,
-    Completed,
-    Login,
-    Logout
-}
+namespace DevConnect.Domain.Entities;
 
 public class ActivityLog
 {

@@ -1,3 +1,5 @@
+using DevConnect.Domain.Enums;
+
 namespace DevConnect.Domain.Entities;
 
 public class User
@@ -7,6 +9,6 @@ public class User
     public string Username { set; get; } = string.Empty;
     public string Email { get; set; } = string.Empty;
     public string Password { get; set; } = string.Empty;
-    public string Role { get; set; } = "Member";
+    public UserRole Role { get; set; } = UserRole.member;
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }
