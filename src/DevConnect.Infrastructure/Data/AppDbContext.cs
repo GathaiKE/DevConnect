@@ -1,6 +1,5 @@
 using Microsoft.EntityFrameworkCore;
 using DevConnect.Domain.Entities;
-using System.Reflection.Metadata;
 
 namespace DevConnect.Infrastructure.Data;
 
@@ -51,7 +50,8 @@ public class AppDbContext: DbContext
             item.HasMany(i => i.Assignees).WithMany();
             item.HasMany(i => i.Comments)
                 .WithOne(i=>i.Task)
-                .HasForeignKey(i=>i.TaskId);
+                .HasForeignKey(i=>i.TaskId)
+                .OnDelete(DeleteBehavior.Cascade);
         });
 
         modelBuilder.Entity<Notification>(not =>
