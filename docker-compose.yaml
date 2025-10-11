@@ -1,0 +1,36 @@
+services:
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: devconnect-mssql
+    restart: unless-stopped
+    environment:
+      SA_PASSWORD: "${SA_PASSWORD}"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "${DB_PORT}:1433"
+    volumes:
+      - mssql_data:/var/opt/mssql
+    networks:
+      - devconnect-network
+
+  server:
+      build:
+          context: ./server
+          dockerfile: Dockerfile
+      container_name: devconnect-server
+      depends_on:
+        - mssql
+      environment:
+        - ASPNETCORE_ENVIRONMENT=${ASPNETCORE_ENVIRONMENT}
+        - ConnectionStrings__DefaultConnection=Server=${DB_HOST},${DB_PORT};Database=${DB_NAME};User Id=${DB_USER};Password=${SA_PASSWORD};TrustServerCertificate=True;
+      ports:
+        - "5272:5272"
+      networks:
+        - devconnect-network
+
+networks:
+  devconnect-network:
+    driver: bridge
+
+volumes:
+  mssql_data:

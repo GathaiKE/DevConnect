@@ -1,0 +1,12 @@
+C:\Users\BrianGathaiKariuki\Projects\DevConnect\src\DevConnect.Domain\bin\Debug\net9.0\DevConnect.Domain.deps.json
+C:\Users\BrianGathaiKariuki\Projects\DevConnect\src\DevConnect.Domain\bin\Debug\net9.0\DevConnect.Domain.dll
+C:\Users\BrianGathaiKariuki\Projects\DevConnect\src\DevConnect.Domain\bin\Debug\net9.0\DevConnect.Domain.pdb
+C:\Users\BrianGathaiKariuki\Projects\DevConnect\src\DevConnect.Domain\obj\Debug\net9.0\DevConnect.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\BrianGathaiKariuki\Projects\DevConnect\src\DevConnect.Domain\obj\Debug\net9.0\DevConnect.Domain.AssemblyInfoInputs.cache
+C:\Users\BrianGathaiKariuki\Projects\DevConnect\src\DevConnect.Domain\obj\Debug\net9.0\DevConnect.Domain.AssemblyInfo.cs
+C:\Users\BrianGathaiKariuki\Projects\DevConnect\src\DevConnect.Domain\obj\Debug\net9.0\DevConnect.Domain.csproj.CoreCompileInputs.cache
+C:\Users\BrianGathaiKariuki\Projects\DevConnect\src\DevConnect.Domain\obj\Debug\net9.0\DevConnect.Domain.sourcelink.json
+C:\Users\BrianGathaiKariuki\Projects\DevConnect\src\DevConnect.Domain\obj\Debug\net9.0\DevConnect.Domain.dll
+C:\Users\BrianGathaiKariuki\Projects\DevConnect\src\DevConnect.Domain\obj\Debug\net9.0\refint\DevConnect.Domain.dll
+C:\Users\BrianGathaiKariuki\Projects\DevConnect\src\DevConnect.Domain\obj\Debug\net9.0\DevConnect.Domain.pdb
+C:\Users\BrianGathaiKariuki\Projects\DevConnect\src\DevConnect.Domain\obj\Debug\net9.0\ref\DevConnect.Domain.dll
