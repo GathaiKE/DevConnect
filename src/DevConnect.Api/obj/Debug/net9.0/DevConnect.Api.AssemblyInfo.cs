@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DevConnect.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f91b0b56d506b3a6cbc569cbf2cc1ec771696af4")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e982f89d873a847492f119ae947ae4e18ad2a88b")]
 [assembly: System.Reflection.AssemblyProductAttribute("DevConnect.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DevConnect.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
