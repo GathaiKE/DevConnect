@@ -140,6 +140,12 @@
       "frameworks": {
         "net9.0": {
           "targetAlias": "net9.0",
+          "dependencies": {
+            "MediatR": {
+              "target": "Package",
+              "version": "[13.0.0, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
@@ -253,6 +259,9 @@
           "net9.0": {
             "targetAlias": "net9.0",
             "projectReferences": {
+              "C:\\Users\\BrianGathaiKariuki\\Projects\\DevConnect\\src\\DevConnect.Application\\DevConnect.Application.csproj": {
+                "projectPath": "C:\\Users\\BrianGathaiKariuki\\Projects\\DevConnect\\src\\DevConnect.Application\\DevConnect.Application.csproj"
+              },
               "C:\\Users\\BrianGathaiKariuki\\Projects\\DevConnect\\src\\DevConnect.Domain\\DevConnect.Domain.csproj": {
                 "projectPath": "C:\\Users\\BrianGathaiKariuki\\Projects\\DevConnect\\src\\DevConnect.Domain\\DevConnect.Domain.csproj"
               }

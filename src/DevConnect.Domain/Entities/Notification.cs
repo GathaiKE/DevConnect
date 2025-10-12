@@ -8,5 +8,5 @@ public class Notification
     public string Title { get; set; } = string.Empty;
     public string? Description { get; set; }
     public NotificationType Type { get; set; }
-    public DateTime CreatedAt { get; set; } = DateTime.Now;
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }
