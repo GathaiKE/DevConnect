@@ -2,8 +2,8 @@ namespace DevConnect.Domain.Enums;
 
 public enum UserRole
 {
-    member = 0,
-    admin = 1,
-    projectmanager = 2,
-    developer = 3
+    Member = 0,
+    Admin = 1,
+    ProjectManager = 2,
+    Developer = 3
 }

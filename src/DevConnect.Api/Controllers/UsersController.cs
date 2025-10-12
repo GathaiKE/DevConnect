@@ -1,4 +1,5 @@
 using DevConnect.Application.Commands.Users;
+using DevConnect.Application.DTOs;
 using DevConnect.Application.Queries.Users;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
@@ -24,8 +25,41 @@ public class UsersController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetUsers(ListUsers query)
+    public async Task<IActionResult> GetUsers([FromQuery] ListUsers query)
     {
         return Ok(await _mediator.Send(query));
+    }
+
+    [HttpGet("{id:guid}")]
+    public async Task<IActionResult> RetrieveUser(Guid id)
+    {
+        UserDTO? result = await _mediator.Send(new RetrieveUser(id));
+
+
+        if (result == null)
+            return NotFound("User not found");
+        return Ok(result);
+    }
+
+    [HttpPatch("{id:guid}")]
+    public async Task<IActionResult> PatchUser(Guid id, [FromBody] UpdateUserCommand cmd)
+    {
+        if (id == Guid.Empty)
+        {
+            return BadRequest("User Id is required");
+        }
+        cmd.Id = id;
+        return Ok(await _mediator.Send(cmd));
+    }
+
+    [HttpDelete("{id:guid}")]
+    public async Task<IActionResult> DeleteUser(Guid id)
+    {
+        if (id == Guid.Empty)
+        {
+            return BadRequest("User Id is required");
+        }
+
+        return Ok(await _mediator.Send(new DeleteUserCommand(id)));
     }
 }

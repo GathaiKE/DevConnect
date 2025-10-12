@@ -3,7 +3,12 @@ using MediatR;
 
 namespace DevConnect.Application.Queries.Users;
 
-public class GetUserByIdQuery: IRequest<UserDTO?>
+public class RetrieveUser: IRequest<UserDTO?>
 {
     public Guid Id { get; set; }
+
+    public RetrieveUser(Guid _id)
+    {
+        Id = _id;
+    }
 }
