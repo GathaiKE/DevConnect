@@ -10,5 +10,5 @@ public class Project
     public ICollection<User> Members { get; set; } = [];
     public ICollection<Comment> Comments { get; set; } = [];
     public ICollection<TechStack> TechStack { get; set; } =[];
-    public DateTime CreatedAt { get; set; } = DateTime.Now;
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }

@@ -10,5 +10,5 @@ public  class Comment
     public Project? Project { get; set; }
     public Guid? TaskId { get; set; }
     public TaskItem? Task { get; set; }
-    public DateTime CreatedAt { get; set; } = DateTime.Now;
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }

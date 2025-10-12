@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\DevConnect.Domain\DevConnect.Domain.csproj" />
+    <ProjectReference Include="..\DevConnect.Application\DevConnect.Application.csproj" />
   </ItemGroup>
 
   <ItemGroup>

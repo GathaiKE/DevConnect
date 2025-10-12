@@ -11,5 +11,5 @@ public class ActivityLog
     public Guid TargetRecordId { get; set; }
     public string Target { get; set; } = string.Empty;
     public string? Metadata { get; set; }
-    public DateTime CreatedAt { get; set; } = DateTime.Now;
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }
