@@ -32,7 +32,7 @@ public class ProjectsController: ControllerBase
             return BadRequest("A valid project Id is required");
         }
         cmd.Id = id;
-        return Ok(_mediator.Send(cmd));
+        return Ok(await _mediator.Send(cmd));
     }
 
     [HttpGet]
@@ -58,7 +58,12 @@ public class ProjectsController: ControllerBase
     {
         if (id == Guid.Empty)
             return BadRequest("A valid project id is required");
+        Unit? result = await _mediator.Send(new DeleteProjectCommmand(id));
+        if (result is null)
+        {
+            return NotFound("Project not found");
+        }
 
-        return Ok(new DeleteProjectCommmand(id));
+        return Ok(result);
     }
 }

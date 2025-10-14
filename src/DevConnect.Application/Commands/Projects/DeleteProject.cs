@@ -2,7 +2,7 @@ using MediatR;
 
 namespace DevConnect.Application.Commands.Projects;
 
-public class DeleteProjectCommmand: IRequest<Unit>
+public class DeleteProjectCommmand: IRequest<Unit?>
 {
     public Guid Id { get; set; }
 

@@ -6,7 +6,7 @@ using MediatR;
 namespace DevConnect.Application.Commands.Projects;
 
 
-public class DeleteProjectHandler: IRequestHandler<DeleteProjectCommmand, Unit>
+public class DeleteProjectHandler: IRequestHandler<DeleteProjectCommmand, Unit?>
 {
     private readonly IProjectRepository _repository;
 
@@ -15,12 +15,12 @@ public class DeleteProjectHandler: IRequestHandler<DeleteProjectCommmand, Unit>
         _repository = repository;
     }
 
-    public async Task<Unit> Handle(DeleteProjectCommmand cmd, CancellationToken cancellationToken)
+    public async Task<Unit?> Handle(DeleteProjectCommmand cmd, CancellationToken cancellationToken)
     {
         Project? record = await _repository.GetProjectAsync(cmd.Id);
 
         if (record == null)
-            throw new Exception("Project not found");
+            return null;
 
         await _repository.DeleteAsync(record.Id);
         return Unit.Value;

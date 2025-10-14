@@ -19,28 +19,28 @@ public class UpdateProjectHandler: IRequestHandler<UpdateProjectCommand, Project
     {
         Project record = await _repository.GetProjectAsync(cmd.Id) ?? throw new Exception("Project not found");
 
-        Project updatedProject = new();
-
-        updatedProject.Name = cmd.Name ?? record.Name;
-        updatedProject.Description = cmd.Description ?? record.Description;
-        updatedProject.OwnerId = cmd.OwnerId ?? record.Owner!.Id;
+        // Project updatedProject = new();
+        
+        record.Name = cmd.Name ?? record.Name;
+        record.Description = cmd.Description ?? record.Description;
+        record.OwnerId = cmd.OwnerId ?? record.Owner!.Id;
 
         if (cmd.Members is not null)
         {
-            updatedProject.Members = [.. cmd.Members.Select(m => new User() { Id = m })];
+            record.Members = [.. cmd.Members.Select(m => new User() { Id = m })];
         }
 
         if (cmd.Comments is not null)
         {
-            updatedProject.Comments = [.. cmd.Comments.Select(c => new Comment() { Id = c })];
+            record.Comments = [.. cmd.Comments.Select(c => new Comment() { Id = c })];
         }
         
         if (cmd.TechStack is not null)
         {
-            updatedProject.TechStack = [.. cmd.TechStack.Select(s => new TechStack() { Id = s })];
+            record.TechStack = [.. cmd.TechStack.Select(s => new TechStack() { Id = s })];
         }
 
-        await _repository.UpdateProjectAsync(updatedProject);
-        return new ProjectReadDTO(updatedProject);
+        await _repository.UpdateProjectAsync(record);
+        return new ProjectReadDTO(record);
     }
 }
