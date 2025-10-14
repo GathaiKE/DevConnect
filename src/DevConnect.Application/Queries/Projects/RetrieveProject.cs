@@ -3,7 +3,7 @@ using MediatR;
 
 namespace DevConnect.Application.Queries.Projects;
 
-public class RetrieveProjectQuery: IRequest<ProjectDTO>
+public class RetrieveProjectQuery: IRequest<ProjectReadDTO>
 {
     public Guid Id { get; set; }
 

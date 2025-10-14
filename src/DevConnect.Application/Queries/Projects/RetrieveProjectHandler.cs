@@ -6,7 +6,7 @@ using MediatR;
 namespace DevConnect.Application.Queries.Projects;
 
 
-public class RetrieveProjectHandler: IRequestHandler<RetrieveProjectQuery, ProjectDTO?>
+public class RetrieveProjectHandler: IRequestHandler<RetrieveProjectQuery, ProjectReadDTO?>
 {
     private readonly IProjectRepository _repository;
 
@@ -15,13 +15,13 @@ public class RetrieveProjectHandler: IRequestHandler<RetrieveProjectQuery, Proje
         _repository = repository;
     }
 
-    public async Task<ProjectDTO?> Handle(RetrieveProjectQuery query,CancellationToken cancellationToken)
+    public async Task<ProjectReadDTO?> Handle(RetrieveProjectQuery query,CancellationToken cancellationToken)
     {
         Project? record = await _repository.GetProjectAsync(query.Id);
 
         if (record == null)
            return null;
 
-        return new ProjectDTO(record);
+        return new ProjectReadDTO(record);
     }
 }

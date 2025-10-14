@@ -13,11 +13,12 @@ public class ProjectRepository: IProjectRepository
         _context = context;
     }
 
-    public async Task AddAsync(Project data)
+    public async Task AddAsync(Project project)
     {
-        _context.Projects.Add(data);
+        _context.Projects.Add(project);
         await _context.SaveChangesAsync();
     }
+
 
     public async Task UpdateProjectAsync(Project data)
     {
@@ -25,14 +26,20 @@ public class ProjectRepository: IProjectRepository
         await _context.SaveChangesAsync();
     }
 
-    public async Task<Project?> GetProjectAsync(Guid id)
+      public async Task<Project?> GetProjectAsync(Guid id)
     {
-        return await _context.Projects.FindAsync(id);
+        Project? project = await _context.Projects.FindAsync(id);
+                
+        if (project == null)
+            return null;
+        return project;
     }
 
     public async Task<IEnumerable<Project>> GetProjectsAsync()
     {
-        return await _context.Projects.ToListAsync();
+        IEnumerable<Project> projects = await _context.Projects.ToListAsync();
+
+        return projects;
     }
     public async Task DeleteAsync(Guid id)
     {

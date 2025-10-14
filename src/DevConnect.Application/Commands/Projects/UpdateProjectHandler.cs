@@ -6,7 +6,7 @@ using MediatR;
 namespace DevConnect.Application.Commands.Projects;
 
 
-public class UpdateProjectHandler: IRequestHandler<UpdateProjectCommand, ProjectDTO>
+public class UpdateProjectHandler: IRequestHandler<UpdateProjectCommand, ProjectReadDTO>
 {
     private readonly IProjectRepository _repository;
 
@@ -15,21 +15,32 @@ public class UpdateProjectHandler: IRequestHandler<UpdateProjectCommand, Project
         _repository = repository;
     }
 
-    public async Task<ProjectDTO> Handle(UpdateProjectCommand cmd, CancellationToken cancellationToken)
+    public async Task<ProjectReadDTO> Handle(UpdateProjectCommand cmd, CancellationToken cancellationToken)
     {
-        Project? record = await _repository.GetProjectAsync(cmd.Id);
+        Project record = await _repository.GetProjectAsync(cmd.Id) ?? throw new Exception("Project not found");
 
-        if (record == null)
-            throw new Exception("user not found");
+        Project updatedProject = new();
 
-        record.Name = cmd.Name ?? record.Name;
-        record.Description = cmd.Description ?? record.Description;
-        record.OwnerId = cmd.OwnerId ?? record.OwnerId;
-        record.Members = cmd.Members ?? record.Members;
-        record.Comments = cmd.Comments ?? record.Comments;
-        record.TechStack = cmd.TechStack ?? record.TechStack;
+        updatedProject.Name = cmd.Name ?? record.Name;
+        updatedProject.Description = cmd.Description ?? record.Description;
+        updatedProject.OwnerId = cmd.OwnerId ?? record.Owner!.Id;
 
-        await _repository.UpdateProjectAsync(record);
-        return new ProjectDTO(record);
+        if (cmd.Members is not null)
+        {
+            updatedProject.Members = [.. cmd.Members.Select(m => new User() { Id = m })];
+        }
+
+        if (cmd.Comments is not null)
+        {
+            updatedProject.Comments = [.. cmd.Comments.Select(c => new Comment() { Id = c })];
+        }
+        
+        if (cmd.TechStack is not null)
+        {
+            updatedProject.TechStack = [.. cmd.TechStack.Select(s => new TechStack() { Id = s })];
+        }
+
+        await _repository.UpdateProjectAsync(updatedProject);
+        return new ProjectReadDTO(updatedProject);
     }
 }

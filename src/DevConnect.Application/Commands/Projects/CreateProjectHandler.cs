@@ -5,29 +5,29 @@ using MediatR;
 
 namespace DevConnect.Application.Commands.Projects;
 
-public  class CreateProjectHandler: IRequestHandler<CreateProjectCommand, ProjectDTO>
+public  class CreateProjectHandler: IRequestHandler<CreateProjectCommand, ProjectReadDTO>
 {
     private readonly IProjectRepository _repository;
+
 
     public CreateProjectHandler(IProjectRepository repository)
     {
         _repository = repository;
     }
 
-    public async Task<ProjectDTO> Handle(CreateProjectCommand cmd, CancellationToken cancellationToken)
+    public async Task<ProjectReadDTO> Handle(CreateProjectCommand cmd, CancellationToken cancellationToken)
     {
-        Project? record = new()
+        Project project = new()
         {
-            Comments = cmd.Comments,
-            Description = cmd.Description,
-            Members = cmd.Members,
             Name = cmd.Name,
-            Owner = cmd.Owner,
-            OwnerId = cmd.OwnerId
+            Description = cmd.Description,
+            OwnerId = cmd.OwnerId,
+            Members = [.. cmd.Members.Select(m => new User() { Id = m })],
+            Comments = [.. cmd.Comments.Select(c => new Comment() { Id = c })],
+            TechStack = [.. cmd.TechStack.Select(s=> new TechStack(){Id=s})]
         };
-
-
-        await _repository.AddAsync(record);
-        return new ProjectDTO(record);
+        
+       await _repository.AddAsync(project);
+        return new ProjectReadDTO(project);
     }
 }

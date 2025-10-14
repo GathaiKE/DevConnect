@@ -1,4 +1,5 @@
 using DevConnect.Application.Commands.Projects;
+using DevConnect.Application.DTOs;
 using DevConnect.Application.Queries.Projects;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
@@ -45,7 +46,11 @@ public class ProjectsController: ControllerBase
     {
         if (id == Guid.Empty)
             return BadRequest("A valid Id must be provided");
-        return Ok(_mediator.Send(new RetrieveProjectQuery(id)));
+
+        ProjectReadDTO? project = await _mediator.Send(new RetrieveProjectQuery(id));
+        if (project == null) return NotFound("Project not found");
+
+        return Ok(project);
     }
 
     [HttpDelete("{id:guid}")]
