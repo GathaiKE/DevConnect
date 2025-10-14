@@ -1,4 +1,3 @@
-using DevConnect.Application.DTOs;
 using DevConnect.Domain.Entities;
 
 namespace DevConnect.Application.Interfaces;

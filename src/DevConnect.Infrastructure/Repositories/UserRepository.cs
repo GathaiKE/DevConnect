@@ -2,8 +2,8 @@ using DevConnect.Application.Interfaces;
 using DevConnect.Domain.Entities;
 using DevConnect.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
-namespace DevConnect.Infrastructure.Repositories;
 
+namespace DevConnect.Infrastructure.Repositories;
 
 public class UserRepository : IUserRepository
 {
@@ -17,6 +17,11 @@ public class UserRepository : IUserRepository
     public async Task<User?> GetUserAsync(Guid id)
     {
         return await _context.Users.FindAsync(id);
+    }
+
+     public async Task<User?> GetUserViaEmailAsync(string email)
+    {
+        return await _context.Users.FirstOrDefaultAsync(u=>u.Email==email);
     }
 
     public async Task<IEnumerable<User>> GetUsers()

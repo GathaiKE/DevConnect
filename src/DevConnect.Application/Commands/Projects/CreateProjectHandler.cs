@@ -22,9 +22,9 @@ public  class CreateProjectHandler: IRequestHandler<CreateProjectCommand, Projec
             Name = cmd.Name,
             Description = cmd.Description,
             OwnerId = cmd.OwnerId,
-            Members = [.. cmd.Members.Select(m => new User() { Id = m })],
-            Comments = [.. cmd.Comments.Select(c => new Comment() { Id = c })],
-            TechStack = [.. cmd.TechStack.Select(s=> new TechStack(){Id=s})]
+            Members = cmd.Members is not null? [.. cmd.Members.Select(m => new User() { Id = m })]:[],
+            Comments = cmd.Comments is not null ? [.. cmd.Comments.Select(c => new Comment() { Id = c })]:[],
+            TechStack = cmd.Comments is not null ? [.. cmd.TechStack.Select(s=> new TechStack(){Id=s})]:[]
         };
         
        await _repository.AddAsync(project);
