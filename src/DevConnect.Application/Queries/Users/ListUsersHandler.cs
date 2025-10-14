@@ -22,14 +22,6 @@ public class ListUsersQueryHandler: IRequestHandler<ListUsers, IEnumerable<UserD
 
         users = users.Skip((page - 1) * pageSize).Take(pageSize);
 
-        return users.Select(u => new UserDTO()
-        {
-            Id = u.Id,
-            CreatedAt = u.CreatedAt,
-            Email = u.Email,
-            Fullname = u.Fullname,
-            Role = u.Role.ToString(),
-            Username = u.Username
-        });
+        return users.Select(u => new UserDTO(u));
     }
 }

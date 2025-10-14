@@ -1,3 +1,4 @@
+using DevConnect.Domain.Entities;
 using DevConnect.Domain.Enums;
 
 namespace DevConnect.Application.DTOs;
@@ -20,4 +21,14 @@ public class UserDTO
     public string Email { get; set; } = string.Empty;
     public string Role { get; set; }="member";
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+    public UserDTO(User user)
+    {
+        Id = user.Id;
+        Fullname = user.Fullname;
+        Username = user.Username;
+        Email = user.Email;
+        Role = user.Role.ToString();
+        CreatedAt = user.CreatedAt;
+    }
 }

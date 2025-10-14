@@ -3,7 +3,7 @@ using DevConnect.Domain.Entities;
 
 namespace DevConnect.Infrastructure.Data;
 
-public class AppDbContext: DbContext
+public class AppDbContext : DbContext
 {
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 
@@ -47,13 +47,13 @@ public class AppDbContext: DbContext
             item.HasOne(i => i.Creator)
                 .WithMany()
                 .HasForeignKey(i => i.CreatorId)
-                .OnDelete(DeleteBehavior.Cascade)
+                .OnDelete(DeleteBehavior.Restrict)
                 .IsRequired();
             item.HasMany(i => i.Assignees).WithMany();
             item.HasMany(i => i.Comments)
                 .WithOne(i => i.Task)
                 .HasForeignKey(i => i.TaskId)
-                .OnDelete(DeleteBehavior.Cascade);
+                .OnDelete(DeleteBehavior.Restrict);
             item.HasOne(i => i.TaskList)
                 .WithMany(i => i.Tasks)
                 .HasForeignKey(i => i.TaskListId)
@@ -106,17 +106,17 @@ public class AppDbContext: DbContext
             comment.HasOne(c => c.Author)
                     .WithMany()
                     .HasForeignKey(c => c.AuthorId)
-                    .OnDelete(DeleteBehavior.Cascade)
+                    .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
 
             comment.HasOne(c => c.Project)
                     .WithMany(project => project.Comments)
                     .HasForeignKey(c => c.ProjectId)
-                    .OnDelete(DeleteBehavior.Cascade);
+                    .OnDelete(DeleteBehavior.Restrict);
             comment.HasOne(c => c.Task)
                     .WithMany(task => task.Comments)
                     .HasForeignKey(c => c.TaskId)
-                    .OnDelete(DeleteBehavior.Cascade);
+                    .OnDelete(DeleteBehavior.Restrict);
         });
 
         modelBuilder.Entity<TechStack>(entity =>
@@ -143,12 +143,13 @@ public class AppDbContext: DbContext
             entity.Property(p => p.Description).HasMaxLength(1000);
             entity.HasOne(p => p.Owner)
                     .WithMany()
-                    .HasForeignKey(i=>i.OwnerId)
-                    .OnDelete(DeleteBehavior.Cascade)
+                    .HasForeignKey(i => i.OwnerId)
+                    .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
-            entity.HasMany(p=>p.Members).WithMany();
-            entity.HasMany(p=>p.TechStack).WithMany();
+            entity.HasMany(p => p.Members).WithMany();
+            entity.HasMany(p => p.TechStack).WithMany();
             entity.Property(p => p.CreatedAt);
         });
     }
 }
+
