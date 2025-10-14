@@ -2,10 +2,10 @@ using DevConnect.Application.Commands.Users;
 using DevConnect.Application.DTOs;
 using DevConnect.Application.Queries.Users;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DevConnect.Api.Controllers;
-
 
 [ApiController]
 [Route("api/[controller]")]
@@ -18,29 +18,34 @@ public class UsersController : ControllerBase
         _mediator = mediator;
     }
 
+
     [HttpPost]
     public async Task<IActionResult> CreateUser([FromBody] CreateUserCommand command)
     {
         return Ok(await _mediator.Send(command));
     }
 
+
+    [Authorize]
     [HttpGet]
     public async Task<IActionResult> GetUsers([FromQuery] ListUsers query)
     {
         return Ok(await _mediator.Send(query));
     }
 
+    [Authorize]
     [HttpGet("{id:guid}")]
     public async Task<IActionResult> RetrieveUser(Guid id)
     {
         UserDTO? result = await _mediator.Send(new RetrieveUser(id));
-
 
         if (result == null)
             return NotFound("User not found");
         return Ok(result);
     }
 
+
+    [Authorize]
     [HttpPatch("{id:guid}")]
     public async Task<IActionResult> PatchUser(Guid id, [FromBody] UpdateUserCommand cmd)
     {
@@ -52,6 +57,8 @@ public class UsersController : ControllerBase
         return Ok(await _mediator.Send(cmd));
     }
 
+
+    [Authorize]
     [HttpDelete("{id:guid}")]
     public async Task<IActionResult> DeleteUser(Guid id)
     {

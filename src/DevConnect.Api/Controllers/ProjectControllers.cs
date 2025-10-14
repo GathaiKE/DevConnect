@@ -2,6 +2,7 @@ using DevConnect.Application.Commands.Projects;
 using DevConnect.Application.DTOs;
 using DevConnect.Application.Queries.Projects;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DevConnect.Api.Controllers;
@@ -18,12 +19,15 @@ public class ProjectsController: ControllerBase
         _mediator = mediator;
     }
 
+    [Authorize]
     [HttpPost]
     public async Task<IActionResult> CreateProject([FromBody] CreateProjectCommand cmd)
     {
         return Ok(await _mediator.Send(cmd));
     }
 
+
+    [Authorize]
     [HttpPatch("{id:guid}")]
     public async Task<IActionResult> UpdateProject(Guid id, [FromBody] UpdateProjectCommand cmd)
     {
@@ -35,12 +39,16 @@ public class ProjectsController: ControllerBase
         return Ok(await _mediator.Send(cmd));
     }
 
+    
+    [Authorize]
     [HttpGet]
     public async Task<IActionResult> ListProjects([FromQuery] ListProjectsQuery query)
     {
         return Ok(await _mediator.Send(query));
     }
 
+
+    [Authorize]
     [HttpGet("{id:guid}")]
     public async Task<IActionResult> RetrieveProject(Guid id)
     {
@@ -53,6 +61,8 @@ public class ProjectsController: ControllerBase
         return Ok(project);
     }
 
+
+    [Authorize]
     [HttpDelete("{id:guid}")]
     public async Task<IActionResult> DeleteProject(Guid id)
     {
