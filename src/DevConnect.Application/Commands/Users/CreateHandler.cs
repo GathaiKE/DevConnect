@@ -7,7 +7,7 @@ using MediatR;
 
 namespace DevConnect.Application.Commands.Users;
 
-public class CreateUserCommandHandller: IRequestHandler<CreateUserCommand, MutateUserDTO>
+public class CreateUserCommandHandller: IRequestHandler<CreateUserCommand, UserDTO?>
 {
     private readonly IUserRepository _userRepo;
 
@@ -16,8 +16,13 @@ public class CreateUserCommandHandller: IRequestHandler<CreateUserCommand, Mutat
         _userRepo = repo;
     }
 
-    public async Task<MutateUserDTO> Handle(CreateUserCommand request, CancellationToken cancellationToken)
+    public async Task<UserDTO?> Handle(CreateUserCommand request, CancellationToken cancellationToken)
     {
+        User? existingUser = await _userRepo.GetUserViaEmailAsync(request.Email);
+        if (existingUser is not null)
+        {
+            return null;
+        }
         string hashedPassword = HashPassword(request.Password);
 
         User? user = new()
@@ -31,15 +36,7 @@ public class CreateUserCommandHandller: IRequestHandler<CreateUserCommand, Mutat
 
         await _userRepo.AddAsync(user);
 
-        return new MutateUserDTO()
-        {
-            Id = user.Id,
-            CreatedAt = user.CreatedAt,
-            Email = user.Email,
-            Fullname = user.Fullname,
-            Role = user.Role,
-            Username = user.Username
-        };
+        return new UserDTO(user);
     }
     
     private static string HashPassword(string raw)

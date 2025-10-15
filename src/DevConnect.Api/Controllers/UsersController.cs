@@ -22,7 +22,12 @@ public class UsersController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> CreateUser([FromBody] CreateUserCommand command)
     {
-        return Ok(await _mediator.Send(command));
+        UserDTO? result = await _mediator.Send(command);
+        if(result is null)
+        {
+            return BadRequest("Account with provided email already exists");
+        }
+        return Ok(result);
     }
 
 

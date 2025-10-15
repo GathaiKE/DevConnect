@@ -4,7 +4,7 @@ using MediatR;
 
 namespace DevConnect.Application.Commands.Users;
 
-public class CreateUserCommand : IRequest<MutateUserDTO>
+public class CreateUserCommand : IRequest<UserDTO?>
 {
     public string Fullname { get; set; } = string.Empty;
     public string Username { get; set; } = string.Empty;

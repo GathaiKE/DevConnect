@@ -28,7 +28,6 @@ builder.Services.AddAuthentication("Bearer")
             )
         };
     });
-builder.Services.AddAuthentication();
 
 var app = builder.Build();
 
@@ -39,8 +38,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-app.UseAuthorization();
 app.UseAuthentication();
+app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
