@@ -33,7 +33,7 @@ public class TechStackRepository(AppDbContext context): ITechStackRepository
 
     public async Task<TechStack?> GetTechStackAsync(Guid id)
     {
-        TechStack? TechStack = await _context.FindAsync<TechStack>(id);
+        TechStack? TechStack = await _context.TechStack.FindAsync(id);
 
         if (TechStack == null)
             return null;
