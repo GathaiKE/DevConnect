@@ -6,7 +6,7 @@ using DevConnect.Domain.Entities;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 
-namespace DevConnect.Infrastructure;
+namespace DevConnect.Infrastructure.Services;
 
 public class JwtTokenService : IJwtTokenService
 {
@@ -20,7 +20,7 @@ public class JwtTokenService : IJwtTokenService
     public string GenerateToken(User user)
     {
         List<Claim>? claims = [
-           new(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
+            new(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
             new(ClaimTypes.Name, user.Username),
             new(ClaimTypes.Role, user.Role.ToString())
        ];
