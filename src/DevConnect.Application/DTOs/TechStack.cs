@@ -4,15 +4,9 @@ namespace DevConnect.Application.DTOs;
 
 public class TechStackCreateDTO
 {
-    public Guid Id { get; set; } = Guid.NewGuid();
     public string Title { get; set; } = string.Empty;
     public string? Description { get; set; }
     public string? Icon { get; set; }
-
-    // public TechStackCreateDTO(TechStack data)
-    // {
-
-    // }
 }
 
 public class TechStackReadDTO

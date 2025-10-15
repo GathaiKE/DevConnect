@@ -18,6 +18,7 @@ public static class DependencyInjection
 
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IProjectRepository, ProjectRepository>();
+        services.AddScoped<ITechStackRepository, TechStackRepository>();
         services.AddScoped<IJwtTokenService, JwtTokenService>();
         return services;
     }

@@ -10,10 +10,6 @@ public class CommentCreateDTO
     public Guid? ProjectId { get; set; }
     public Guid? TaskId { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-    // public CommentCreateDTO(Comment data)
-    // {
-
-    // }
 }
 
 public class CommentReadDTO
